@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Frontend Mentor | Browser extensions manager UI</title>
+</head>
+<body>
+  <header class="encabezado">
+    <img src="assets/images/logo.svg" alt="logo pagina" />
+    <input class="darkMode" type="checkbox" id="dm" />
+  </header>
+
+  <main class="contenido">
+    <div class="estado">
+      <h1>Extensions List</h1>
+      <div>
+        <input type="radio" name="ListaExt" id="todos" value="All" checked />
+        <input type="radio" name="ListaExt" id="activos" value="Active" />
+        <input type="radio" name="ListaExt" id="inactivos" value="Inactive" />
+      </div>
+    </div>
+
+    <div id="extensiones"></div>
+  </main>
+
+  <script>
+    let btnDm = document.getElementById("dm");
+    let body = document.body;
+    let encabezado = document.querySelector(".encabezado");
+    let radios = document.querySelectorAll('input[type="radio"]');
+    let allExtensions = []; // Guardaremos aquí todas las extensiones
+
+    function check() {
+    if (btnDm.checked) {
+      body.classList.add("dark");   // modo oscuro global
+      btnDm.classList.add("darkActivo");
+      encabezado.classList.add("darkContainer");
+
+      radios.forEach(radio => {
+        radio.classList.add("darkContainer");
+      });
+    } else {
+      body.classList.remove("dark");
+      btnDm.classList.remove("darkActivo");
+      encabezado.classList.remove("darkContainer");
+
+      radios.forEach(radio => {
+        radio.classList.remove("darkContainer");
+      });
+    }
+  }
+
+    btnDm.addEventListener("click", () => {
+      check();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      fetch('data.json')
+        .then(response => response.json())
+        .then(data => {
+          allExtensions = data; // Guardamos todas las extensiones
+          renderExtensions("All"); // Mostramos todas por defecto
+        })
+        .catch(error => console.error("Error al cargar el JSON:", error));
+    });
+
+    // Función que renderiza extensiones según el filtro
+    function renderExtensions(filter) {
+      const dataDisplay = document.getElementById("extensiones");
+      dataDisplay.innerHTML = ""; // Limpiar antes de pintar
+
+      allExtensions.forEach(item => {
+        if (
+          filter === "All" || 
+          (filter === "Active" && item.isActive) ||
+          (filter === "Inactive" && !item.isActive)
+        ) {
+          // Crear contenedor
+          const container = document.createElement("div");
+          container.className = "extension";
+
+          // Imagen + texto
+          const horizontalGroup = document.createElement("div");
+          horizontalGroup.style.display = "flex";
+          horizontalGroup.style.alignItems = "center";
+          horizontalGroup.style.gap = "15px";
+          horizontalGroup.style.marginBottom = "40px";
+
+          const logoElement = document.createElement("img");
+          logoElement.src = item.logo;
+          logoElement.alt = item.name + " logo";
+          logoElement.style.width = "80px";
+
+          const textContainer = document.createElement("div");
+          const nameElement = document.createElement("h2");
+          nameElement.textContent = item.name;
+
+          const descriptionElement = document.createElement("p");
+          descriptionElement.textContent = item.description;
+
+          textContainer.appendChild(nameElement);
+          textContainer.appendChild(descriptionElement);
+
+          horizontalGroup.appendChild(logoElement);
+          horizontalGroup.appendChild(textContainer);
+
+          // Botón Remove
+          const removeButton = document.createElement("button");
+          removeButton.textContent = "Remove";
+          removeButton.addEventListener("click", () => {
+            container.remove();
+          });
+
+          // Checkbox de activo/inactivo
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = item.isActive;
+
+          // Actualizar el estado cuando se cambie el checkbox
+          checkbox.addEventListener("change", () => {
+            item.isActive = checkbox.checked;
+          });
+
+          const controls = document.createElement("div");
+          controls.style.marginTop = "10px";
+          controls.style.display = "flex";
+          controls.style.justifyContent = "space-between";
+          controls.style.alignItems = "center";
+          controls.appendChild(removeButton);
+          controls.appendChild(checkbox);
+
+          container.appendChild(horizontalGroup);
+          container.appendChild(controls);
+          dataDisplay.appendChild(container);
+        }
+      });
+    }
+
+    // Escuchar cambio en radios
+    document.querySelectorAll('input[name="ListaExt"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        renderExtensions(radio.value);
+      });
+    });
+    </script>
+
+</body>
+</html>

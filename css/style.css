@@ -1,0 +1,162 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body{
+    background: #EBF2FC;
+    background: linear-gradient(180deg, #EBF2FC 0%, #EEF8F9 100%);
+}
+body.dark{
+    background: #050B1D;
+    background: linear-gradient(180deg, rgba(5, 11, 29, 1) 0%, rgba(11, 21, 66, 1) 100%);
+    color: #e2e2e2;
+}
+.encabezado{
+    width: 80%;
+    display: flex;
+    background-color: #fff;
+    padding: 10px;
+    justify-content: space-between;
+    align-items: center; 
+    margin:  30px auto 0 auto;
+    border-radius: 10px;
+}
+.encabezado .darkMode{
+    appearance: none;
+    background-image: url(../assets/images/icon-moon.svg);
+    background-color: #ebebeb;
+    background-repeat: no-repeat;
+    background-position-x: center;
+    background-position-y: center;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    padding: 20px;
+    border-radius: 10px;
+}
+.encabezado .darkMode.darkActivo{
+    background-image: url(../assets/images/icon-sun.svg);
+    background-color: #373c4b;
+}
+.contenido{
+    width: 80%;
+    margin:  40px auto 30px auto;
+    border-radius: 10px;
+}
+.contenido input[type="radio"]{
+    appearance: none;
+    background-color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 10px 20px;
+    border: 1px solid #e2e2e2;
+}
+.contenido .estado #todos::before{ 
+    content: 'All';
+}
+.contenido .estado #activos::before{
+    content: 'Active';
+}
+.contenido .estado #inactivos::before{
+    content: 'Inactive';
+}
+.contenido .estado input[type="radio"]:checked{
+    background-color: orangered;
+    color: #fff;
+}
+.contenido .estado{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.contenido #extensiones{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+.contenido #extensiones .extension{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #e2e2e2;
+}
+/* Tarjetas en modo oscuro */
+body.dark #extensiones .extension {
+  background-color: #1e2129;
+  border: 1px solid #373c4b;
+  color: #fff;
+}
+.encabezado.darkContainer, .contenido input[type="radio"].darkContainer, .contenido #extensiones .extension.darkContainer{
+    background-color: #1e2129;
+    border: 1px solid #373c4b;
+    color: #fff;
+}
+.contenido #extensiones .extension div input[type="checkbox"]{
+    width: 50px;
+    height: 25px;
+    position: relative;
+    appearance: none;
+    background-color: #d3d2d2;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .5s;
+}
+/* Checkbox en modo oscuro (cuando no está activo) */
+body.dark #extensiones .extension input[type="checkbox"] {
+  background-color: #52566A;
+}
+/*.contenido #extensiones .extension div input[type="checkbox"].checkDm{
+    background-color: #52566A;
+}*/
+.contenido #extensiones .extension div input[type="checkbox"]:checked{
+    width: 50px;
+    height: 25px;
+    position: relative;
+    appearance: none;
+    background-color: orangered;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.contenido #extensiones .extension div input[type="checkbox"]::before{
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    left: 3px;
+    top: 3px;
+    background-color: #ffffff;
+    transition: .3s;
+}
+.contenido #extensiones .extension button{
+    background-color: transparent;
+    border: 1px solid #e2e2e2;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: .3s;
+}
+/* Botones dentro de las tarjetas en modo oscuro */
+body.dark #extensiones .extension button {
+  color: #fff;
+  border: 1px solid #373c4b;
+}
+/*.contenido #extensiones .extension button.dm{
+    color: #fff;
+    border: 1px solid #373c4b;
+}*/
+.contenido #extensiones .extension button:hover{
+    background-color: orangered;
+    color: #fff;
+}
+.contenido #extensiones .extension div input[type="checkbox"]:checked:before{
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 3px;
+}
